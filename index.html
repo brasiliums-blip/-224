@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>시민포털 Plus (예시)</title>
+  <meta name="description" content="자주 찾는 민원, 공지, 서비스 바로가기 — 시민을 위한 간편 포털 예시 사이트" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0F6AE3"/>
+</head>
+<body>
+  <!-- Skip link for accessibility -->
+  <a class="skip" href="#main">본문 바로가기</a>
+
+  <!-- Top utility bar -->
+  <div class="topbar">
+    <div class="container">
+      <div class="left">
+        <span class="brand">Civic+</span>
+      </div>
+      <div class="right">
+        <a href="#" aria-label="로그인">로그인</a>
+        <span class="sep">|</span>
+        <a href="#" aria-label="회원가입">회원가입</a>
+        <span class="sep">|</span>
+        <button id="theme-toggle" class="linklike" aria-pressed="false">라이트/다크</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header navigation -->
+  <header class="header">
+    <div class="container nav">
+      <a class="logo" href="./">
+        <img src="icon-192.png" alt="Civic+ 로고" />
+        <span>시민포털 Plus</span>
+      </a>
+      <nav aria-label="주요 메뉴">
+        <button class="nav-item" data-scroll="#services">서비스</button>
+        <button class="nav-item" data-scroll="#announcements">공지</button>
+        <button class="nav-item" data-scroll="#guides">이용안내</button>
+        <button class="nav-item" data-scroll="#support">고객센터</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero with search -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-text">
+        <h1>필요한 민원을 빠르게</h1>
+        <p>찾고, 신청하고, 진행 상황을 확인하세요. (예시 사이트)</p>
+        <form class="search" role="search" aria-label="사이트 검색" onsubmit="return false;">
+          <input id="searchInput" type="search" placeholder="예: 주민등록 등본, 전입신고" autocomplete="off" />
+          <button id="searchBtn" type="button">검색</button>
+        </form>
+        <div class="quick-chips" role="list">
+          <button role="listitem" class="chip" data-url="https://www.gov.kr/">정부 포털</button>
+          <button role="listitem" class="chip" data-url="https://www.gov.kr/portal/main">등본 발급</button>
+          <button role="listitem" class="chip" data-url="https://www.gov.kr/portal/service">서비스 모음</button>
+        </div>
+      </div>
+      <div class="hero-card" aria-hidden="true">
+        <div class="stat">
+          <strong id="stat-num">1,024</strong>
+          <span>이 달의 처리 민원</span>
+        </div>
+        <div class="stat">
+          <strong>98%</strong>
+          <span>만족도(예시)</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services grid -->
+  <main id="main" class="container">
+    <section id="services" class="section">
+      <div class="section-head">
+        <h2>자주 찾는 서비스</h2>
+        <a class="more" href="#" aria-label="서비스 더보기">더 보기 →</a>
+      </div>
+      <div class="grid">
+        <a class="card" data-url="https://www.gov.kr/" href="#">
+          <h3>정부24 메인</h3>
+          <p>정부 서비스 포털 바로가기</p>
+        </a>
+        <a class="card" data-url="https://www.gov.kr/portal/main" href="#">
+          <h3>주민등록등본</h3>
+          <p>등본 발급 페이지 (링크)</p>
+        </a>
+        <a class="card" data-url="https://www.gov.kr/portal/foreigner" href="#">
+          <h3>외국인 서비스</h3>
+          <p>외국인 대상 민원 안내</p>
+        </a>
+        <a class="card" data-url="https://www.gov.kr/portal/service" href="#">
+          <h3>전체 서비스</h3>
+          <p>분야별 서비스 모아보기</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- Announcements slider -->
+    <section id="announcements" class="section">
+      <div class="section-head">
+        <h2>공지사항</h2>
+      </div>
+      <div class="slider" aria-roledescription="carousel" aria-label="공지 슬라이더">
+        <div class="slides" id="slides" style="transform: translateX(0%);">
+          <article class="slide" aria-label="공지 1">
+            <h3>[예시] 시스템 점검 안내</h3>
+            <p>이번 주말 02:00~05:00 점검이 예정되어 있습니다.</p>
+          </article>
+          <article class="slide" aria-label="공지 2">
+            <h3>[예시] 신규 서비스 오픈</h3>
+            <p>전자 증명서 보관함 기능이 추가되었습니다.</p>
+          </article>
+          <article class="slide" aria-label="공지 3">
+            <h3>[예시] 개인정보 보호 캠페인</h3>
+            <p>비밀번호는 주기적으로 변경하고 공유하지 마세요.</p>
+          </article>
+        </div>
+        <div class="slider-controls">
+          <button class="prev" aria-label="이전 공지">‹</button>
+          <button class="next" aria-label="다음 공지">›</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Guides -->
+    <section id="guides" class="section">
+      <div class="section-head">
+        <h2>이용안내</h2>
+      </div>
+      <div class="guide-grid">
+        <div class="guide">
+          <h3>전자서명 안내</h3>
+          <p>민원 신청 시 필요한 인증 방식과 준비물을 확인하세요.</p>
+        </div>
+        <div class="guide">
+          <h3>처리 절차</h3>
+          <p>신청 → 접수 → 처리 → 결과 통지의 흐름을 한눈에.</p>
+        </div>
+        <div class="guide">
+          <h3>자주 묻는 질문</h3>
+          <p>로그인/인증, 브라우저 호환성 등 FAQ 모음.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Support -->
+    <section id="support" class="section">
+      <div class="section-head">
+        <h2>고객센터</h2>
+      </div>
+      <div class="support">
+        <div>
+          <strong>전화</strong>
+          <p>국번없이 110 (예시)</p>
+        </div>
+        <div>
+          <strong>채팅 상담</strong>
+          <p>평일 09:00–18:00</p>
+        </div>
+        <div>
+          <strong>이메일</strong>
+          <p>help@example.gov (예시)</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="foot-grid">
+        <div>
+          <h4>시민포털 Plus</h4>
+          <p>이 사이트는 학습용 예시입니다. 실제 정부 서비스가 아닙니다.</p>
+        </div>
+        <div>
+          <h4>바로가기</h4>
+          <ul>
+            <li><a href="#" data-scroll="#services">서비스</a></li>
+            <li><a href="#" data-scroll="#announcements">공지</a></li>
+            <li><a href="#" data-scroll="#guides">이용안내</a></li>
+            <li><a href="#" data-scroll="#support">고객센터</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>정책</h4>
+          <ul>
+            <li><a href="#">개인정보 처리방침 (예시)</a></li>
+            <li><a href="#">이용약관 (예시)</a></li>
+          </ul>
+        </div>
+      </div>
+      <small>© 2025 Civic+ Example. All rights reserved.</small>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
